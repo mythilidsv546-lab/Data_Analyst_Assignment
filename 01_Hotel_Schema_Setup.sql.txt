@@ -1,0 +1,1 @@
+select b.user_id, b.room_no from bookings b join (select uer_id ,max(booking_date) as last_date from bookings group by user_id) lb on b.user_id =lb.user_id and b.booking_date=lb.last_date;

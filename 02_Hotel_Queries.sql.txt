@@ -1,0 +1,1 @@
+select booking_id , sum(item_quantity * i.item_rate) as total_amount from booking_commercials bc join items i on bc.item_id =i.item_id where date_format(bc.bill_date, '%Y-%m')='2021-11'  group by booking_id;

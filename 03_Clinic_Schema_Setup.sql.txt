@@ -1,0 +1,1 @@
+select bill_id ,sum(item_quantity *i.item_rate) as bill_amount  from booking_commercials bc join items i on bc.item_id=i.item_id  where date_format(bc.bill_date,'%Y-%m')='2021-10' group by bill_id having bill_amount>1000;

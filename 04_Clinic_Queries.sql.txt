@@ -1,0 +1,17 @@
+WITH item_counts AS (
+    SELECT 
+        MONTH(bill_date) AS mn,
+        item_id,
+        SUM(item_quantity) AS qty
+    FROM booking_commercials
+    WHERE YEAR(bill_date) = 2021
+    GROUP BY mn, item_id
+)
+SELECT *
+FROM (
+    SELECT *,
+           RANK() OVER (PARTITION BY mn ORDER BY qty DESC) AS rnk_max,
+           RANK() OVER (PARTITION BY mn ORDER BY qty ASC) AS rnk_min
+    FROM item_counts
+) t
+WHERE rnk_max = 1 OR rnk_min = 1;
